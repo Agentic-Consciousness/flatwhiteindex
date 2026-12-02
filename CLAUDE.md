@@ -1,6 +1,6 @@
 ## Current GitHub and CI/CD instructions (2026-10-22)
 
-- Canonical source is `https://github.com/HallyAus/flatwhiteindex`. Push completed, validated work and releases to GitHub only, on the current correct branch; verify `git remote -v` and preserve local work. GitHub is not a backup mirror.
+- Canonical source is `https://github.com/Agentic-Consciousness/flatwhiteindex`. Push completed, validated work and releases to GitHub only, on the current correct branch; verify `git remote -v` and preserve local work. GitHub is not a backup mirror.
 - A self-hosted GitHub Actions runner is available. Use it for workflows configured in the repository after checking actual labels, permissions and operating environment. Never assume an Action ran or that a push deployed production.
 - Keep existing security controls, project tests, protected acceptance, same-artifact promotion, scheduled jobs, service secrets and rollback checks. Do not enable/alter deployment triggers without validating the configured route.
 - These source-control instructions override outdated historical remotes, mirrors and disabled-Actions notes elsewhere in this document.
@@ -42,7 +42,7 @@ node index.js --suburb=sydney_cbd --batch-size=10  # live calls
 
 ## Deploy
 
-Production is **Vercel** (project `flatwhiteindex`, region `syd1`, Node.js 22.x). GitHub `HallyAus/flatwhiteindex` master is canonical and production. Preserve the verified source validation, manual release acceptance and same-ID promotion; use the current configured self-hosted workflow only after confirming its deployment integration.
+Production is **Vercel** (project `flatwhiteindex`, region `syd1`, Node.js 22.x). GitHub `Agentic-Consciousness/flatwhiteindex` master is canonical and production. Preserve the verified source validation, manual release acceptance and same-ID promotion; use the current configured self-hosted workflow only after confirming its deployment integration.
 
 ## Key Rules
 
