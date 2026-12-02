@@ -1,10 +1,10 @@
 ## Canonical GitHub source and self-hosted Actions (2026-10-22)
 
-GitHub `https://github.com/HallyAus/flatwhiteindex` is authoritative for source, commits and releases. Push to the verified GitHub remote and current project branch, not any retired internal forge or recovery mirror. Preserve local work and never force push. Use the configured self-hosted GitHub Actions runner where available, checking actual job labels, runner trust and workflow configuration. Keep existing release gates, production settings, credentials boundaries, rollback, stage/promotion and live validation. Neither a push nor green CI alone proves deployment. Historical source-control instructions below are superseded.
+GitHub `https://github.com/Agentic-Consciousness/flatwhiteindex` is authoritative for source, commits and releases. Push to the verified GitHub remote and current project branch, not any retired internal forge or recovery mirror. Preserve local work and never force push. Use the configured self-hosted GitHub Actions runner where available, checking actual job labels, runner trust and workflow configuration. Keep existing release gates, production settings, credentials boundaries, rollback, stage/promotion and live validation. Neither a push nor green CI alone proves deployment. Historical source-control instructions below are superseded.
 
 # Flat White Index source and production
 
-Read CLAUDE.md before changes. GitHub HallyAus/flatwhiteindex is authoritative; master is production. Preserve local work and exclude M4T/employer resources. Keep the existing Vercel release safety checks.
+Read CLAUDE.md before changes. GitHub Agentic-Consciousness/flatwhiteindex is authoritative; master is production. Preserve local work and exclude M4T/employer resources. Keep the existing Vercel release safety checks.
 
 Existing personal Vercel project prj_Y3gIgq8bSrJ60hjhxDJs28yw63gP (flatwhiteindex), team_xyQ79UW6Bz7wt6O8KsL2NuRO, Node.js 22.x, syd1. The personal-ubuntu release runner still executes the CLI on Node 24. Use VM301 personal-ubuntu capacity one and this repository's VERCEL_TOKEN only. No user/org/instance secrets.
 

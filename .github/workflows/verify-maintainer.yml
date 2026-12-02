@@ -1,8 +1,6 @@
 name: Verify (maintainer)
 
-# Push and workflow_dispatch require write access, so outsiders cannot trigger
-# this workflow. Personal-account repositories cannot use organisation runners;
-# skip the job instead of leaving it queued when the runner is unavailable.
+# Default branch and manual checks use the standard Ubuntu runner for this public repository.
 on:
   push:
     branches: [master]
@@ -19,7 +17,7 @@ jobs:
   verify:
     if: ${{ vars.PERSONAL_GITHUB_CI_ENABLED == 'true' }}
     name: Verify (maintainer)
-    runs-on: [personal-official]
+    runs-on: ubuntu-latest
     container:
       image: node:24-bookworm
       options: --init --cpus 2 --memory 4g
