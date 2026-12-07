@@ -74,6 +74,31 @@
         "description": "Independent Sydney flat white price survey, collected by direct phone calls."
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "Flat White Index — Sydney café price survey",
+        "description": "Small or regular flat white price observations from direct phone calls to cafés in Sydney, Australia. An incomplete, evolving sample rather than a census or validated time series.",
+        "url": "https://www.flatwhiteindex.com.au/sydney-coffee-price-report-2026",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": {
+          "@type": "Organization",
+          "name": "Flat White Index",
+          "url": "https://www.flatwhiteindex.com.au/"
+        },
+        "measurementTechnique": "Direct phone contact with cafés using an AI voice agent; prices extracted from call transcripts.",
+        "variableMeasured": {
+          "@type": "PropertyValue",
+          "name": "Small or regular flat white price",
+          "unitText": "AUD"
+        },
+        "spatialCoverage": {
+          "@type": "Place",
+          "name": "Sydney, New South Wales, Australia"
+        }
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -150,12 +175,25 @@
       </section>
       <div class="document-grid">
         <article class="prose">
-          <h2>The current picture</h2>
+          <h2>What is the average coffee price in Sydney?</h2>
+          <p>
+            The survey average above is the mean of the published small or
+            regular flat white prices in Australian dollars, not an average
+            of suburb averages. Every valid, visible price observation is
+            counted once. The median and range describe the same sample.
+          </p>
           <p id="reportSummary" aria-live="polite">
             Loading the current survey. The figures here are calculated from the
             same dataset as the live map.
           </p>
           <p id="reportRetrieved"></p>
+          <noscript>
+            <p>
+              The current numeric figures and suburb rankings require
+              JavaScript. The survey methodology and interpretation below
+              remain available without it.
+            </p>
+          </noscript>
           <div class="report-note">
             This is an ongoing survey of independent cafés, not a census of
             Sydney coffee prices. It does not establish a citywide trend or
@@ -184,6 +222,31 @@
             surcharges, or measure quality. A difference between two suburbs is
             not evidence of its cause. We also do not yet publish comparable
             Melbourne data or a validated historical price series.
+          </p>
+          <h2>Frequently asked questions about Sydney coffee prices</h2>
+          <h3>Where can I find the cheapest flat white in Sydney?</h3>
+          <p>
+            The suburb table ranks surveyed neighbourhoods by their mean price.
+            This is different from the cheapest individual café: use the
+            <a href="/#explore">Sydney coffee price explorer</a> and sort by
+            lowest price to compare individual observations. Check the sample
+            size and confirm the price with the café.
+          </p>
+          <h3>How are Sydney flat white prices collected?</h3>
+          <p>
+            Our AI voice agent, Mia, phones cafés and asks for the price of a
+            regular flat white. Prices are extracted from the call transcripts.
+            We focus on independent cafés, and public contributions are kept
+            separate until reviewed. The figures exclude extras and do not
+            measure coffee quality.
+          </p>
+          <h3>Are these prices from today?</h3>
+          <p>
+            The live figures are calculated from the latest available survey
+            observations when the page loads. The retrieval date is not the
+            date each café was called. We do not yet have a validated
+            historical series, so the report cannot establish how much
+            prices have changed since last year.
           </p>
           <h2>Use the data responsibly</h2>
           <p>
