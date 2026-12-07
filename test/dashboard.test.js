@@ -1,5 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   normaliseData,
   filterCafes,
@@ -122,5 +123,35 @@ describe("Coffee habit calculator", () => {
     assert.equal(priceBand(4, 4.63).label, "Below average");
     assert.equal(priceBand(4.63, 4.63).label, "Around average");
     assert.equal(priceBand(5.5, 4.63).label, "Above average");
+  });
+});
+
+describe("Crawlable public survey report", () => {
+  const home = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  const report = readFileSync(new URL("../public/sydney-coffee-price-report-2026.html", import.meta.url), "utf8");
+  it("links the canonical report from the homepage hero", () => {
+    const hero = home.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(hero);
+    assert.match(hero, /href="\/sydney-coffee-price-report-2026"/);
+  });
+  it("explains survey statistics and limitations in static report HTML", () => {
+    assert.match(report, /<h2>What is the average coffee price in Sydney\?<\/h2>/);
+    assert.match(report, /not an average\s+of suburb averages/);
+    assert.match(report, /Where can I find the cheapest flat white in Sydney\?/);
+    assert.match(report, /The retrieval date is not the\s+date each café was called/);
+    assert.match(report, /<noscript>[\s\S]*?numeric figures and suburb rankings require\s+JavaScript[\s\S]*?<\/noscript>/);
+    for (const id of ["reportAverage", "reportMedian", "reportRange", "reportSample"]) {
+      assert.match(report, new RegExp('id="' + id + '">—<'));
+    }
+  });
+  it("describes the dataset without asserting unverified prices or dates", () => {
+    const entities = [...report.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/g)].map((match) => JSON.parse(match[1]));
+    const dataset = entities.find((entity) => entity["@type"] === "Dataset");
+    assert.ok(dataset);
+    assert.equal(dataset.url, "https://www.flatwhiteindex.com.au/sydney-coffee-price-report-2026");
+    assert.equal(dataset.license, "https://creativecommons.org/licenses/by/4.0/");
+    assert.equal(dataset.variableMeasured.unitText, "AUD");
+    assert.equal(dataset.dateModified, undefined);
+    assert.equal(dataset.temporalCoverage, undefined);
   });
 });
