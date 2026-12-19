@@ -21,6 +21,16 @@ const cafes = [
   { name: "Bad Observation", suburb: "Waterloo", price: -1 },
 ];
 describe("Public survey model", () => {
+  it("keeps ranking selections exact without narrowing free text search", () => {
+    const rows = [
+      { name: "Cafe A", suburb: "Bondi", price: 5 },
+      { name: "Cafe B", suburb: "North Bondi", price: 4 },
+      { name: "Bondi Roasters", suburb: "Sydney", price: 6 },
+    ];
+    assert.deepEqual(filterCafes(rows, { suburb: "Bondi" }), [rows[0]]);
+    assert.deepEqual(filterCafes(rows, { suburb: "Bondi", budget: "5" }), []);
+    assert.equal(filterCafes(rows, { query: "bondi" }).length, 3);
+  });
   it("uses only published visible observations for every statistic", () => {
     const result = normaliseData({
       gems: cafes,

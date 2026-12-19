@@ -20,6 +20,7 @@ const track = (event, properties = {}) =>
   window.posthog?.capture?.(event, properties);
 let data = null;
 let budget = "all";
+let selectedSuburb = null;
 let expanded = Boolean(document.querySelector("[data-report]"));
 let map = null;
 let markerLayer = null;
@@ -65,7 +66,8 @@ document.addEventListener("keydown", (event) => {
 
 function activeCafes() {
   return filterCafes(data?.cafes || [], {
-    query: $("cafeSearch")?.value || "",
+    query: selectedSuburb === null ? $("cafeSearch")?.value || "" : "",
+    suburb: selectedSuburb,
     budget,
     sort: $("cafeSort")?.value || "cheap",
   });
@@ -93,7 +95,14 @@ function renderCafes() {
   if (map) renderMarkers(rows, true);
 }
 
+function clearSuburb() {
+  selectedSuburb = null;
+  if (location.hash.startsWith("#suburb="))
+    history.replaceState(null, "", "#explore");
+}
+
 function clearFilters() {
+  clearSuburb();
   $("cafeSearch").value = "";
   budget = "all";
   document
@@ -111,7 +120,10 @@ $("cafeList")?.addEventListener("click", (event) => {
   if (row) selectCafe(Number(row.dataset.cafeId));
   if (event.target.closest("#clearFilters")) clearFilters();
 });
-$("cafeSearch")?.addEventListener("input", renderCafes);
+$("cafeSearch")?.addEventListener("input", () => {
+  clearSuburb();
+  renderCafes();
+});
 $("cafeSort")?.addEventListener("change", renderCafes);
 document.querySelectorAll("[data-budget]").forEach((button) =>
   button.addEventListener("click", () => {
@@ -293,6 +305,7 @@ $("rankingTable")?.addEventListener("click", (event) => {
 });
 function exploreSuburb(name) {
   clearFilters();
+  selectedSuburb = name;
   $("cafeSearch").value = name;
   renderCafes();
   initMap();
