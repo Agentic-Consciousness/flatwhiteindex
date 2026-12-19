@@ -50,12 +50,13 @@ export function normaliseData(raw) {
 
 export function filterCafes(
   cafes,
-  { query = "", budget = "all", sort = "cheap" } = {},
+  { query = "", budget = "all", sort = "cheap", suburb = null } = {},
 ) {
   const q = query.trim().toLocaleLowerCase("en-AU");
   return cafes
     .filter(
       (c) =>
+        (suburb === null || c.suburb === suburb) &&
         (!q ||
           `${c.name} ${c.suburb}`.toLocaleLowerCase("en-AU").includes(q)) &&
         (budget === "all" || c.price < Number(budget)),
